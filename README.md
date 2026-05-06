@@ -67,27 +67,9 @@ headscan -f urls.txt -c 20
 
 ## Sample output
 
-```
-──────────────────────────── https://example.com ─────────────────────────────
-┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┓
-┃ Header                       ┃ Status ┃ Detail               ┃ Remediation           ┃
-┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━┩
-│ Strict-Transport-Security    │  PASS  │ Configured correctly │                       │
-│ Content-Security-Policy      │  FAIL  │ Header missing       │ Define a CSP. Start   │
-│                              │        │                      │ with: default-src     │
-│                              │        │                      │ 'self';               │
-│ X-Frame-Options              │  PASS  │ Set to DENY          │                       │
-│ X-Content-Type-Options       │  PASS  │ Set to nosniff       │                       │
-│ Referrer-Policy              │  WARN  │ unsafe-url leaks     │ Use 'strict-origin-   │
-│                              │        │ full URL             │ when-cross-origin'    │
-│ Permissions-Policy           │  FAIL  │ Header missing       │ Restrict camera,      │
-│                              │        │                      │ microphone, etc.      │
-│ Cross-Origin-Opener-Policy   │  PASS  │ Set to same-origin   │                       │
-│ Cross-Origin-Resource-Policy │  PASS  │ Set to same-origin   │                       │
-│ X-XSS-Protection             │  INFO  │ Not set (deprecated) │                       │
-└──────────────────────────────┴────────┴──────────────────────┴───────────────────────┘
-  Grade: C  (70/100 — 70%)
-```
+<p align="center">
+  <img src="screenshot.svg" alt="headscan sample output" />
+</p>
 
 ## Grading
 
