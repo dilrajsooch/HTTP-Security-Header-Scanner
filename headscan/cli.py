@@ -8,7 +8,7 @@ from rich.console import Console
 
 from headscan import __version__
 from headscan.analyzer import analyze
-from headscan.grader import grade
+from headscan.grader import grade, grade_below
 from headscan.scanner import scan
 from headscan.formatters import terminal, json_fmt
 
@@ -23,6 +23,19 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", dest="json_output", action="store_true", help="Output results as JSON")
     p.add_argument("-o", "--output", help="Write output to a file instead of stdout")
     p.add_argument("-c", "--concurrency", type=int, default=10, help="Max concurrent requests (default: 10)")
+    p.add_argument("-t", "--timeout", type=float, default=15, help="Request timeout in seconds (default: 15)")
+    p.add_argument(
+        "--fail-on-grade",
+        metavar="GRADE",
+        choices=["A", "B", "C", "D", "F"],
+        help="Exit with code 2 if any site grades below this threshold (A/B/C/D/F)",
+    )
+    p.add_argument(
+        "--method",
+        choices=["GET", "HEAD", "auto"],
+        default="auto",
+        help="HTTP method: GET, HEAD, or auto (HEAD with GET fallback; default: auto)",
+    )
     p.add_argument("--version", action="version", version=f"headscan {__version__}")
     return p
 
@@ -47,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.print_help()
         return 1
 
-    results = asyncio.run(scan(urls, concurrency=args.concurrency))
+    results = asyncio.run(scan(urls, concurrency=args.concurrency, timeout=args.timeout, method=args.method))
     console = Console(stderr=True) if args.json_output else Console()
     reports = []
     exit_code = 0
@@ -60,6 +73,9 @@ def main(argv: list[str] | None = None) -> int:
 
         findings = analyze(result.headers)
         grade_result = grade(findings)
+
+        if args.fail_on_grade and grade_below(grade_result.letter, args.fail_on_grade):
+            exit_code = 2
 
         if args.json_output:
             reports.append(json_fmt.build_report(result.url, findings, grade_result))

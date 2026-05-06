@@ -36,3 +36,10 @@ def grade(findings: list[Finding]) -> Grade:
         letter = "F"
 
     return Grade(letter=letter, score=score, max_score=max_score)
+
+
+_GRADE_ORDER = {"A": 0, "B": 1, "C": 2, "D": 3, "F": 4}
+
+
+def grade_below(letter: str, threshold: str) -> bool:
+    return _GRADE_ORDER[letter] > _GRADE_ORDER[threshold]

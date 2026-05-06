@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from enum import Enum
 
@@ -24,7 +25,7 @@ class Finding:
 class HeaderSpec:
     name: str
     weight: int
-    evaluate: callable
+    evaluate: Callable[[str | None], Finding]
     deprecated: bool = False
 
 

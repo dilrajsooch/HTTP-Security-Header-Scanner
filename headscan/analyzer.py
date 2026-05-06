@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from headscan.headers import HEADER_SPECS, Finding, Severity
 
+_SPECS_BY_NAME = {s.name: s for s in HEADER_SPECS}
+
 
 def analyze(response_headers: dict[str, str]) -> list[Finding]:
     lookup = {k.lower(): v for k, v in response_headers.items()}
@@ -13,7 +15,7 @@ def analyze(response_headers: dict[str, str]) -> list[Finding]:
 
 
 def scored_weight(finding: Finding) -> float:
-    spec = next((s for s in HEADER_SPECS if s.name == finding.header), None)
+    spec = _SPECS_BY_NAME.get(finding.header)
     if spec is None or spec.deprecated:
         return 0.0
     if finding.severity == Severity.PASS:
